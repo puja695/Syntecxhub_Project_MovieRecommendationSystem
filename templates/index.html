@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎬 Movie Recommendation System</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            text-align: center; 
+            background: #101010; 
+            color: #fff; 
+        }
+        h1 { color: #ffcc00; }
+        form { margin: 20px; }
+        input[type="text"] {
+            padding: 8px; 
+            width: 250px; 
+            border-radius: 5px; 
+            border: none;
+        }
+        button {
+            padding: 8px 15px; 
+            background: #ffcc00; 
+            border: none; 
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        table {
+            margin: 20px auto; 
+            border-collapse: collapse; 
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #444; 
+            padding: 10px; 
+            background: #202020;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 Offline Movie Recommendation System</h1>
+    <form method="POST" action="/recommend">
+        <input type="text" name="movie" placeholder="Enter a movie name (e.g. The Godfather)">
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if selected %}
+        <h2>Recommendations similar to: {{ selected }}</h2>
+    {% else %}
+        <h2>Top Rated Movies</h2>
+    {% endif %}
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <table>
+        <tr><th>Title</th><th>Genre</th></tr>
+        {% for movie in movies %}
+        <tr><td>{{ movie.title }}</td><td>{{ movie.genres }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
